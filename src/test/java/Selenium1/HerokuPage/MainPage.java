@@ -1,4 +1,4 @@
-package HerokuPage;
+package Selenium1.HerokuPage;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

@@ -1,107 +1,115 @@
-package DemoQA;
+package Selenium1.DemoQA;
+
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
+import java.time.Duration;
+
 public class DemoQA {
 
     WebDriver driver;
+    WebDriverWait wait;
 
     @BeforeClass
     public void setup() {
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
         driver.manage().window().maximize();
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.get("https://demoqa.com/elements");
+        pause(1000);
     }
 
     @Test
-    public void interactWithElements() throws InterruptedException {
+    public void interactWithElements() {
+
+        clickByText("Text Box");
+
+        waitAndSendKeys(By.id("userName"), "Claudiu");
+        waitAndSendKeys(By.id("userEmail"), "claudiu@test.com");
+        waitAndSendKeys(By.id("currentAddress"), "Adresa curentă");
+        waitAndSendKeys(By.id("permanentAddress"), "Adresa permanentă");
+
+        WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(By.id("submit")));
+        scrollAndClick(submitButton);
+
+        clickByText("Check Box");
+        scrollAndClick(wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button[title='Expand all']"))));
+        scrollAndClick(wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("label[for='tree-node-home']"))));
+
+        clickByText("Radio Button");
+        scrollAndClick(wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("label[for='yesRadio']"))));
+        scrollAndClick(wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("label[for='impressiveRadio']"))));
 
 
-        driver.findElement(By.xpath("//span[text()='Text Box']")).click();
-        Thread.sleep(1000);
+        clickByText("Web Tables");
+        scrollAndClick(wait.until(ExpectedConditions.elementToBeClickable(By.id("addNewRecordButton"))));
 
-        driver.findElement(By.id("userName")).sendKeys("Claudiu");
-        Thread.sleep(1000);
+        waitAndSendKeys(By.id("firstName"), "Claudiu");
+        waitAndSendKeys(By.id("lastName"), "Ciovarnache");
+        waitAndSendKeys(By.id("userEmail"), "claudiu@test.com");
+        waitAndSendKeys(By.id("age"), "32");
+        waitAndSendKeys(By.id("salary"), "7000");
+        waitAndSendKeys(By.id("department"), "QA");
 
-        driver.findElement(By.id("userEmail")).sendKeys("claudiu@test.com");
-        Thread.sleep(1000);
+        scrollAndClick(wait.until(ExpectedConditions.elementToBeClickable(By.id("submit"))));
 
-        driver.findElement(By.id("currentAddress")).sendKeys("Adresa curentă");
-        Thread.sleep(1000);
-
-        driver.findElement(By.id("permanentAddress")).sendKeys("Adresa permanentă");
-        Thread.sleep(1000);
-
-        driver.findElement(By.id("submit")).click();
-        Thread.sleep(2000);
-
-
-        driver.findElement(By.xpath("//span[text()='Check Box']")).click();
-        Thread.sleep(1000);
-
-        driver.findElement(By.cssSelector("button[title='Expand all']")).click();
-        Thread.sleep(1000);
-
-        driver.findElement(By.cssSelector("label[for='tree-node-home']")).click();
-        Thread.sleep(2000);
-
-
-        driver.findElement(By.xpath("//span[text()='Radio Button']")).click();
-        Thread.sleep(1000);
-
-        driver.findElement(By.cssSelector("label[for='yesRadio']")).click();
-        Thread.sleep(1000);
-
-        driver.findElement(By.cssSelector("label[for='impressiveRadio']")).click();
-        Thread.sleep(1000);
-
-        // WEB TABLES
-        driver.findElement(By.xpath("//span[text()='Web Tables']")).click();
-        Thread.sleep(1000);
-
-        driver.findElement(By.id("addNewRecordButton")).click();
-        Thread.sleep(1000);
-
-        driver.findElement(By.id("firstName")).sendKeys("Claudiu");
-        Thread.sleep(500);
-        driver.findElement(By.id("lastName")).sendKeys("Ciovarnache");
-        Thread.sleep(500);
-        driver.findElement(By.id("userEmail")).sendKeys("claudiu@test.com");
-        Thread.sleep(500);
-        driver.findElement(By.id("age")).sendKeys("32");
-        Thread.sleep(500);
-        driver.findElement(By.id("salary")).sendKeys("7000");
-        Thread.sleep(500);
-        driver.findElement(By.id("department")).sendKeys("QA");
-        Thread.sleep(500);
-
-        driver.findElement(By.id("submit")).click();
-        Thread.sleep(2000);
-
-
-        driver.findElement(By.xpath("//span[text()='Links']")).click();
-        Thread.sleep(1000);
-
-        WebElement homeLink = driver.findElement(By.id("simpleLink"));
+        clickByText("Links");
+        WebElement homeLink = wait.until(ExpectedConditions.elementToBeClickable(By.id("simpleLink")));
         System.out.println("Text link: " + homeLink.getText());
         homeLink.click();
-        Thread.sleep(2000);
-
+        pause(1000);
 
         for (String windowHandle : driver.getWindowHandles()) {
             driver.switchTo().window(windowHandle);
         }
-
-        Thread.sleep(2000);
     }
 
     @AfterClass
     public void tearDown() {
+        pause(1500);
         driver.quit();
+    }
+
+
+    private void clickByText(String visibleText) {
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[text()='" + visibleText + "']")));
+        scrollAndClick(element);
+    }
+
+    private void waitAndSendKeys(By locator, String text) {
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        scrollIntoView(element);
+        pause(300);
+        element.clear();
+        pause(300);
+        element.sendKeys(text);
+        pause(400);
+    }
+
+    private void scrollAndClick(WebElement element) {
+        scrollIntoView(element);
+        pause(300);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        pause(400);
+    }
+
+    private void scrollIntoView(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+        pause(300);
+    }
+
+    private void pause(long milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 }

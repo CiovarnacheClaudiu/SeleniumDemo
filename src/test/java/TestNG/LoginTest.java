@@ -15,23 +15,23 @@ public class LoginTest extends BaseTest {
     public void loginValidUser() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // Click pe "Make Appointment" care duce la pagina de login
+
         WebElement makeAppointmentBtn = wait.until(
                 ExpectedConditions.elementToBeClickable(By.id("btn-make-appointment")));
         makeAppointmentBtn.click();
 
-        // Completează user valid
+
         WebElement usernameInput = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(By.id("txt-username")));
-        usernameInput.sendKeys("John Doe"); // user valid (exemplu)
+        usernameInput.sendKeys("John Doe");
 
         WebElement passwordInput = driver.findElement(By.id("txt-password"));
-        passwordInput.sendKeys("ThisIsNotAPassword"); // parola validă
+        passwordInput.sendKeys("ThisIsNotAPassword");
 
         WebElement loginBtn = driver.findElement(By.id("btn-login"));
         loginBtn.click();
 
-        // Așteaptă să apară pagina cu programări (de exemplu, verifică un element specific)
+
         WebElement appointmentHeader = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(By.xpath("//h2[contains(text(),'Make Appointment')]"))
         );
@@ -43,12 +43,11 @@ public class LoginTest extends BaseTest {
     public void loginInvalidUser() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // Click pe "Make Appointment" care duce la pagina de login
+
         WebElement makeAppointmentBtn = wait.until(
                 ExpectedConditions.elementToBeClickable(By.id("btn-make-appointment")));
         makeAppointmentBtn.click();
 
-        // Completează user invalid
         WebElement usernameInput = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(By.id("txt-username")));
         usernameInput.sendKeys("invalidUser");
@@ -59,7 +58,7 @@ public class LoginTest extends BaseTest {
         WebElement loginBtn = driver.findElement(By.id("btn-login"));
         loginBtn.click();
 
-        // Așteaptă să apară mesajul de eroare
+
         WebElement errorMsg = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".lead.text-danger"))
         );

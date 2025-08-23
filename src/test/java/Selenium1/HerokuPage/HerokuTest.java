@@ -1,4 +1,4 @@
-package HerokuPage;
+package Selenium1.HerokuPage;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.*;
@@ -64,7 +64,7 @@ public class HerokuTest {
             System.out.println("Link found: " + link.getText());
             link.click();
         } catch (TimeoutException e) {
-            System.out.println("❌ Timeout: Link with text [" + partialLinkText + "] not found or not clickable.");
+           System.out.println("❌ Timeout: Link with text [" + partialLinkText + "] not found or not clickable.");
         }
     }
 

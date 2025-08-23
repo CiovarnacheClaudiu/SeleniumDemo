@@ -1,68 +1,61 @@
 package Selenium2;
-
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
+import io.github.bonigarcia.wdm.WebDriverManager;
 
 import java.io.File;
 import java.io.IOException;
-import java.time.Duration;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
-public class AlertsAndFormsTest {
-    public static void main(String[] args) {
+public class Alerts {
+
+    public static void main(String[] args) throws InterruptedException, IOException {
         WebDriverManager.chromedriver().setup();
         WebDriver driver = new ChromeDriver();
 
+
+        driver.manage().window().maximize();
+
         try {
-            driver.manage().window().maximize();
-            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+            driver.get("https://testpages.herokuapp.com/styled/alerts/alert-test.html");
 
-            // 1. Accesează pagina principală
-            driver.get("https://testpages.herokuapp.com/styled/index.html");
+            clickButtonAndHandleAlert(driver, By.id("alertexamples"), "alert1.png", true);
+            clickButtonAndHandleAlert(driver, By.id("confirmexample"), "alert2.png", true);
+            clickButtonAndHandleAlert(driver, By.id("promptexample"), "alert3.png", true);
 
-            // === ALERTS SECTION ===
-            try {
-                driver.findElement(By.linkText("Alerts (JavaScript)")).click();
-                // Caută un element inexistent intenționat
-                WebElement fakeElement = driver.findElement(By.id("elementCareNuExista"));
-                fakeElement.click();
-            } catch (NoSuchElementException e) {
-                takeScreenshot(driver, "alerts_error.png");
-                System.out.println("Eroare în pagina Alerts: " + e.getMessage());
-            }
-
-            // Revenim la pagina principală
-            driver.navigate().back();
-
-            // === HTML FORMS SECTION ===
-            try {
-                driver.findElement(By.linkText("HTML Form Example")).click();
-                // Caută un element inexistent intenționat
-                WebElement fakeElement2 = driver.findElement(By.name("elementInexistent"));
-                fakeElement2.sendKeys("Test");
-            } catch (NoSuchElementException e) {
-                takeScreenshot(driver, "forms_error.png");
-                System.out.println("Eroare în pagina Forms: " + e.getMessage());
-            }
-
-        } catch (Exception e) {
-            System.out.println("Altă eroare generală: " + e.getMessage());
         } finally {
+            Thread.sleep(2000);
             driver.quit();
-            System.out.println("Browser închis.");
         }
     }
 
-    // Funcție pentru a face un screenshot
-    public static void takeScreenshot(WebDriver driver, String fileName) {
-        TakesScreenshot screenshot = (TakesScreenshot) driver;
-        File src = screenshot.getScreenshotAs(OutputType.FILE);
-        try {
-            FileUtils.copyFile(src, new File("./" + fileName));
-            System.out.println("Screenshot salvat ca: " + fileName);
-        } catch (IOException e) {
-            System.out.println("Nu s-a putut salva screenshot-ul: " + e.getMessage());
+    public static void clickButtonAndHandleAlert(WebDriver driver, By buttonLocator, String screenshotName, boolean acceptAlert) throws InterruptedException, IOException {
+        WebElement button = driver.findElement(buttonLocator);
+
+        takeScreenshot(driver, screenshotName);
+
+
+        button.click();
+
+
+        Thread.sleep(1000);
+
+        Alert alert = driver.switchTo().alert();
+
+        if (acceptAlert) {
+            alert.accept();
+        } else {
+            alert.dismiss();
         }
+
+        Thread.sleep(1000);
+    }
+
+    public static void takeScreenshot(WebDriver driver, String fileName) throws IOException {
+        File srcFile = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+        File destFile = new File("./screenshots/" + fileName);
+        destFile.getParentFile().mkdirs();
+        Files.copy(srcFile.toPath(), destFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
     }
 }
