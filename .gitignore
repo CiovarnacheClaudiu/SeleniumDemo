@@ -1,38 +1,94 @@
-target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-screenshots/
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
+# =========================
+# JAVA + SELENIUM PROJECT
+# =========================
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
+# =========================
+# INTELLIJ IDEA SETTINGS
+# =========================
+
+.idea/
 *.iml
-*.ipr
+out/
 
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# =========================
+# MAVEN / GRADLE
+# =========================
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+# Maven target folder
+target/
+
+# Gradle build folder
 build/
-!**/src/main/**/build/
-!**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+# Gradle caches
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
 
-### Mac OS ###
+# =========================
+# ENVIRONMENT & CONFIG FILES
+# =========================
+
+# Custom environment variables or local configs
+*.env
+*.properties.local
+config.local.json
+
+# =========================
+# TEST REPORTS & TEMP FILES
+# =========================
+
+# TestNG and Allure reports
+test-output/
+allure-results/
+allure-report/
+surefire-reports/
+
+# =========================
+# OS GENERATED FILES
+# =========================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# =========================
+# IDE BACKUP FILES
+# =========================
+
+*.swp
+*.swo
+*.bak
+*.tmp
